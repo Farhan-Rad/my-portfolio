@@ -54,7 +54,7 @@ export function ThemeToggle() {
       <button
         ref={btnRef}
         onClick={handleToggle}
-        className={`relative rounded-full p-2 text-muted-foreground transition-all duration-300 hover:bg-accent/10 hover:text-accent ${
+        className={`relative mt-8 rounded-full p-2 text-muted-foreground transition-all duration-300 hover:bg-accent/10 hover:text-accent ${
           phase === 'idle' ? 'opacity-100 scale-100' : 'opacity-0 scale-75 pointer-events-none'
         }`}
         aria-label="Toggle theme"
@@ -115,10 +115,10 @@ export function ThemeToggle() {
         }
         className="fixed rounded-full z-[150] pointer-events-none"
         style={{
-          left: `calc(${origin.x}px - 100vmax)`,
-          top: `calc(${origin.y}px - 100vmax)`,
-          width: '200vmax',
-          height: '200vmax',
+          left: `calc(${origin.x}px - 150vmax)`,
+          top: `calc(${origin.y}px - 150vmax)`,
+          width: '300vmax',
+          height: '300vmax',
           backgroundColor: overlayColor,
         }}
       />
