@@ -1,19 +1,19 @@
-'use client';
-import { useEffect, useRef } from 'react';
-import Image from 'next/image';
-import { gsap } from 'gsap';
-import { ChevronDown, MapPin, Circle } from 'lucide-react';
-import { profile } from '@/data/profile';
-import { ScrollReveal } from '@/components/animations/ScrollReveal';
-import { MagneticButton } from '@/components/animations/MagneticButton';
-import { HeroScene } from '@/components/three/HeroScene';
+"use client";
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { gsap } from "gsap";
+import { ChevronDown, MapPin, Circle } from "lucide-react";
+import { profile } from "@/data/profile";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { MagneticButton } from "@/components/animations/MagneticButton";
+import { HeroScene } from "@/components/three/HeroScene";
 
 export function Hero() {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!titleRef.current) return;
-    const chars = titleRef.current.querySelectorAll('.title-char');
+    const chars = titleRef.current.querySelectorAll(".title-char");
     gsap.fromTo(
       chars,
       { opacity: 0, y: 80, rotateX: -90 },
@@ -23,22 +23,19 @@ export function Hero() {
         rotateX: 0,
         duration: 1,
         stagger: 0.04,
-        ease: 'back.out(1.7)',
-      }
+        ease: "back.out(1.7)",
+      },
     );
   }, []);
 
-  const nameChars = profile.name.split('').map((char, i) => (
-    <span
-      key={i}
-      className="title-char inline-block"
-      style={{ opacity: 0 }}
-    >
-      {char === ' ' ? '\u00A0' : char}
+  const nameChars = profile.name.split("").map((char, i) => (
+    <span key={i} className="title-char inline-block" style={{ opacity: 0 }}>
+      {char === " " ? "\u00A0" : char}
     </span>
   ));
 
-  const mapsUrl = 'https://maps.google.com/maps?q=' + encodeURIComponent(profile.location);
+  const mapsUrl =
+    "https://maps.google.com/maps?q=" + encodeURIComponent(profile.location);
 
   return (
     <section
@@ -73,10 +70,9 @@ export function Hero() {
 
         <h1
           ref={titleRef}
-          className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl lg:text-8xl"
+          className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-5xl lg:text-6xl"
         >
-          Hi, I&apos;m{' '}
-          <span className="text-primary">{nameChars}</span>
+          Hi, I&apos;m <span className="text-primary">{nameChars}</span>
         </h1>
 
         <ScrollReveal delay={0.6}>
