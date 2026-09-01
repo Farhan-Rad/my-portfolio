@@ -7,6 +7,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { LoadingScreen } from '@/components/layout/LoadingScreen';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
+import { MouseProximityProvider } from '@/components/animations/MouseProximityProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -41,11 +42,13 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans antialiased">
         <ThemeProvider>
           <SmoothScrollProvider>
-            <LoadingScreen />
-            <Navbar />
-            <ScrollProgress />
-            <main>{children}</main>
-            <Footer />
+            <MouseProximityProvider>
+              <LoadingScreen />
+              <Navbar />
+              <ScrollProgress />
+              <main>{children}</main>
+              <Footer />
+            </MouseProximityProvider>
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>
