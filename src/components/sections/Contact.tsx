@@ -10,6 +10,7 @@ import emailjs from '@emailjs/browser';
 import { profile } from '@/data/profile';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
 import { MagneticButton } from '@/components/animations/MagneticButton';
+import { ProximityItem } from '@/components/animations/ProximityItem';
 import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from '@/lib/icons';
 
 const schema = z.object({
@@ -223,16 +224,17 @@ export function Contact() {
                     const Icon = iconMap[link.platform];
                     if (!Icon) return null;
                     return (
-                      <a
-                        key={link.platform}
+                      <ProximityItem key={link.platform} radius={100} maxScale={1.25}>
+                        
+                        <a>
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
                         aria-label={link.label}
-                      >
                         <Icon size={18} />
                       </a>
+                    </ProximityItem>
                     );
                   })}
                 </div>
