@@ -1,23 +1,28 @@
-'use client';
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, Mail, MapPin, Clock, Loader2 } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import type { FC } from 'react';
-import emailjs from '@emailjs/browser';
-import { profile } from '@/data/profile';
-import { ScrollReveal } from '@/components/animations/ScrollReveal';
-import { MagneticButton } from '@/components/animations/MagneticButton';
-import { ProximityItem } from '@/components/animations/ProximityItem';
-import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon } from '@/lib/icons';
+"use client";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Send, Mail, MapPin, Clock, Loader2 } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import type { FC } from "react";
+import emailjs from "@emailjs/browser";
+import { profile } from "@/data/profile";
+import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { MagneticButton } from "@/components/animations/MagneticButton";
+import { ProximityItem } from "@/components/animations/ProximityItem";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  InstagramIcon,
+} from "@/lib/icons";
 
 const schema = z.object({
-  name: z.string().min(3, 'Name must be at least 3 characters'),
-  email: z.string().email('Invalid email address'),
-  subject: z.string().min(5, 'Subject must be at least 5 characters'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  name: z.string().min(3, "Name must be at least 3 characters"),
+  email: z.string().email("Invalid email address"),
+  subject: z.string().min(5, "Subject must be at least 5 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -29,19 +34,20 @@ const iconMap: Record<string, FC<{ size?: number }>> = {
   instagram: InstagramIcon,
 };
 
-const mapsUrl = 'https://maps.google.com/maps?q=' + encodeURIComponent(profile.location);
-const mailHref = 'mailto:' + profile.email;
+const mapsUrl =
+  "https://maps.google.com/maps?q=" + encodeURIComponent(profile.location);
+const mailHref = "mailto:" + profile.email;
 
 const contactInfo = [
-  { icon: Mail, label: 'Email', value: profile.email, href: mailHref },
-  { icon: MapPin, label: 'Location', value: profile.location, href: mapsUrl },
-  { icon: Clock, label: 'Response Time', value: 'Within 24 hours', href: null },
+  { icon: Mail, label: "Email", value: profile.email, href: mailHref },
+  { icon: MapPin, label: "Location", value: profile.location, href: mapsUrl },
+  { icon: Clock, label: "Response Time", value: "Within 24 hours", href: null },
 ];
 
 export function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const {
     register,
@@ -55,7 +61,7 @@ export function Contact() {
   const onSubmit = async (data: FormData) => {
     setSubmitting(true);
     setSuccess(false);
-    setError('');
+    setError("");
 
     try {
       await emailjs.send(
@@ -67,12 +73,12 @@ export function Contact() {
           subject: data.subject,
           message: data.message,
         },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
       );
       setSuccess(true);
       reset();
     } catch {
-      setError('Something went wrong. Please try again later.');
+      setError("Something went wrong. Please try again later.");
     } finally {
       setSubmitting(false);
     }
@@ -86,7 +92,8 @@ export function Contact() {
             <span className="section-label">Get In Touch</span>
             <h2 className="section-title">Let&apos;s Work Together</h2>
             <p className="section-subtitle mx-auto">
-              Have a project in mind? Let&apos;s discuss how we can create something amazing together.
+              Have a project in mind? Let&apos;s discuss how we can create
+              something amazing together.
             </p>
           </div>
         </ScrollReveal>
@@ -100,7 +107,8 @@ export function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="mb-6 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600 dark:text-green-400"
                 >
-                  Thank you! Your message has been sent successfully. I will get back to you soon.
+                  Thank you! Your message has been sent successfully. I will get
+                  back to you soon.
                 </motion.div>
               )}
               {error && (
@@ -117,44 +125,52 @@ export function Contact() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <input
-                      {...register('name')}
+                      {...register("name")}
                       placeholder="Your Name"
                       className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[48px]"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs text-destructive">{errors.name.message}</p>
+                      <p className="mt-1 text-xs text-destructive">
+                        {errors.name.message}
+                      </p>
                     )}
                   </div>
                   <div>
                     <input
-                      {...register('email')}
+                      {...register("email")}
                       placeholder="your@email.com"
                       className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[48px]"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs text-destructive">{errors.email.message}</p>
+                      <p className="mt-1 text-xs text-destructive">
+                        {errors.email.message}
+                      </p>
                     )}
                   </div>
                 </div>
                 <div>
                   <input
-                    {...register('subject')}
+                    {...register("subject")}
                     placeholder="Project Inquiry"
                     className="w-full rounded-xl border border-border bg-background px-4 py-3.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[48px]"
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-xs text-destructive">{errors.subject.message}</p>
+                    <p className="mt-1 text-xs text-destructive">
+                      {errors.subject.message}
+                    </p>
                   )}
                 </div>
                 <div>
                   <textarea
-                    {...register('message')}
+                    {...register("message")}
                     rows={5}
                     placeholder="Tell me about your project..."
                     className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3.5 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[48px]"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-destructive">{errors.message.message}</p>
+                    <p className="mt-1 text-xs text-destructive">
+                      {errors.message.message}
+                    </p>
                   )}
                 </div>
                 <MagneticButton>
@@ -183,7 +199,9 @@ export function Contact() {
           <div className="space-y-6 lg:col-span-2">
             <ScrollReveal direction="right" delay={0.2}>
               <div className="rounded-2xl border border-border/50 bg-card p-6">
-                <h3 className="mb-4 text-lg font-semibold">Contact Information</h3>
+                <h3 className="mb-4 text-lg font-semibold">
+                  Contact Information
+                </h3>
                 <div className="space-y-4">
                   {contactInfo.map((item) => {
                     const Icon = item.icon;
@@ -193,7 +211,9 @@ export function Contact() {
                           <Icon size={18} />
                         </div>
                         <div>
-                          <p className="text-xs text-muted-foreground">{item.label}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {item.label}
+                          </p>
                           <p className="text-sm font-medium">{item.value}</p>
                         </div>
                       </div>
@@ -224,17 +244,21 @@ export function Contact() {
                     const Icon = iconMap[link.platform];
                     if (!Icon) return null;
                     return (
-                      <ProximityItem key={link.platform} radius={100} maxScale={1.25}>
-                        
-                        <a>
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
-                        aria-label={link.label}
-                        <Icon size={18} />
-                      </a>
-                    </ProximityItem>
+                      <ProximityItem
+                        key={link.platform}
+                        radius={100}
+                        maxScale={1.25}
+                      >
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-border/50 text-muted-foreground transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+                          aria-label={link.label}
+                        >
+                          <Icon size={18} />
+                        </a>
+                      </ProximityItem>
                     );
                   })}
                 </div>
