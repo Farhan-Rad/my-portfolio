@@ -3,6 +3,7 @@ import { Code2, Palette, Camera, Users, Edit3 } from 'lucide-react';
 import { skillCategories } from '@/data/skills';
 import { profile } from '@/data/profile';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
+import { ProximityItem } from '@/components/animations/ProximityItem';
 import type { FC } from 'react';
 import type { SkillCategory as SkillCategoryType } from '@/types/portfolio';
 
@@ -54,12 +55,12 @@ export function Skills() {
 
                   <div className="mt-6 flex flex-wrap gap-2">
                     {category.skills.map((skill) => (
-                      <span
-                        key={skill.id}
-                        className="rounded-full border border-border/50 bg-surface-elevated px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary"
-                      >
-                        {skill.name}
-                      </span>
+                      <ProximityItem key={skill.id} radius={90} maxScale={1.12}>
+                        <span className="incline-block rounded-full border border-border/50 bg-surface-elevated px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary"
+                        >
+                          {skill.name}
+                        </span>
+                      </ProximityItem>
                     ))}
                   </div>
                 </div>
