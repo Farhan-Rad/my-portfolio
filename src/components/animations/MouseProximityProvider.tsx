@@ -28,5 +28,5 @@ export function MouseProximityProvider ({ children }: { children: React.ReactNod
 export function useMousePosition() {
     const ctx = useContext(MouseContext);
     if (!ctx) throw new Error("useMousePosition must be used within a MouseProximityProvider");
-    return ctx.current;
+    return ctx;
 }
