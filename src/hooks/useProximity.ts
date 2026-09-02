@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { useMousePosition } from "@/components/MouseProximityProvider";
+import { useMousePosition } from "@/components/animations/MouseProximityProvider";
 
 export function useProximity<T extends HTMLElement>(radius = 150) {
   const ref = useRef<T>(null);
