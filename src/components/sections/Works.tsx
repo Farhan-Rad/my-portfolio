@@ -6,6 +6,7 @@ import { ExternalLink, Eye } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { profile } from '@/data/profile';
 import { ScrollReveal } from '@/components/animations/ScrollReveal';
+import { ProximityItem } from '@/components/animations/ProximityItem';
 import { GithubIcon } from '@/lib/icons';
 
 export function Works() {
@@ -21,8 +22,9 @@ export function Works() {
         </ScrollReveal>
 
         <div className="mt-16 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <ScrollReveal key={project.id} delay={i * 0.1}>
+        {projects.map((project, i) => (
+          <ScrollReveal key={project.id} delay={i * 0.1}>
+            <ProximityItem radius={200} maxScale={1.04}>
               <motion.div
                 whileHover={{ y: -8 }}
                 className="group relative overflow-hidden rounded-2xl border border-border/50 bg-card transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/5"
@@ -79,6 +81,7 @@ export function Works() {
                     </Link>
                     {project.githubUrl && (
                       <a
+
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -90,6 +93,7 @@ export function Works() {
                     )}
                     {project.demoUrl && (
                       <a
+
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -102,8 +106,9 @@ export function Works() {
                   </div>
                 </div>
               </motion.div>
-            </ScrollReveal>
-          ))}
+            </ProximityItem>
+          </ScrollReveal>
+        ))}
         </div>
       </div>
     </section>
